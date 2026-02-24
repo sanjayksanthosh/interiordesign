@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CC Interior Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FDFDFD] font-sans text-gray-800 selection:bg-[#133c38] selection:text-white">
+
+  <!-- --- Navigation --- -->
+  <nav class="fixed w-full z-50 top-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white/95 backdrop-blur-sm rounded-full px-6 py-3 flex justify-between items-center shadow-lg border border-gray-100">
+        <!-- Desktop Links (Left) -->
+        <div class="hidden md:flex items-center space-x-8 flex-1">
+          <a href="#home" class="text-sm font-medium text-gray-800 hover:text-[#133c38] transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-gray-800 hover:text-[#133c38] transition-colors">About</a>
+          <a href="#services" class="text-sm font-medium text-gray-800 hover:text-[#133c38] transition-colors">Services</a>
+        </div>
+
+        <!-- Logo -->
+        <div class="flex items-center justify-center gap-2 cursor-pointer flex-1 md:flex-none">
+          <div class="w-8 h-8 rounded-full bg-[#133c38] flex items-center justify-center text-white font-bold text-lg">
+            C
+          </div>
+          <span class="font-semibold text-lg md:text-xl tracking-tight text-gray-900 whitespace-nowrap">
+            CC Interior
+          </span>
+        </div>
+
+        <!-- CTA Button (Right) -->
+        <div class="hidden md:flex flex-1 justify-end">
+          <a href="tel:07907553223" class="bg-[#133c38] text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-[#0f2e2b] transition-all transform hover:scale-105 flex items-center gap-2">
+            Call Now
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="mobileMenuBtn" class="text-gray-900 focus:outline-none p-1">
+            <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden absolute top-full left-4 right-4 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 py-4 px-4 flex-col space-y-4">
+      <a href="#home" class="mobile-link text-gray-800 font-medium p-2 hover:bg-gray-50 rounded-lg">Home</a>
+      <a href="#about" class="mobile-link text-gray-800 font-medium p-2 hover:bg-gray-50 rounded-lg">About Us</a>
+      <a href="#services" class="mobile-link text-gray-800 font-medium p-2 hover:bg-gray-50 rounded-lg">Services</a>
+      <a href="#reviews" class="mobile-link text-gray-800 font-medium p-2 hover:bg-gray-50 rounded-lg">Reviews</a>
+      <a href="tel:07907553223" class="bg-[#133c38] text-white px-4 py-3 rounded-lg text-center font-medium flex items-center justify-center gap-2">
+        <i data-lucide="phone" class="w-[18px] h-[18px]"></i>
+        079075 53223
+      </a>
+    </div>
+  </nav>
+
+  <!-- --- Hero Section --- -->
+  <section id="home" class="relative pt-32 md:pt-48 pb-24 md:pb-32 overflow-hidden flex items-center min-h-[85vh] lg:min-h-screen z-0">
+    
+    <!-- Background Image & Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+        alt="Modern Living Room Interior" 
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/40 md:bg-black/30 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full mt-10 md:mt-0">
+      
+      <div class="max-w-5xl mx-auto animate-fade-up relative flex flex-col items-center">
+        
+        <!-- Heading Container -->
+        <div class="relative w-full text-center mb-8 md:mb-16 mt-4">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-serif text-white leading-[1.1] tracking-tight flex flex-col items-center">
+            <span class="w-full text-center lg:pl-12 drop-shadow-lg">Elevating Spaces</span>
+            <span class="flex items-center justify-center gap-3 md:gap-6 w-full mt-1 md:mt-2 drop-shadow-lg">
+              <span class="hidden md:block w-8 md:w-16 h-[2px] bg-white shadow-sm"></span>
+              Crafting Dreams
+            </span>
+          </h1>
+          
+          <!-- Circular Stamp -->
+          <div class="absolute -top-6 right-0 md:right-12 lg:right-0 w-24 h-24 md:w-32 md:h-32 opacity-90 animate-[spin_15s_linear_infinite] drop-shadow-lg hidden sm:block">
+             <svg viewBox="0 0 100 100" class="w-full h-full fill-white">
+              <path id="circlePath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="transparent" />
+              <text class="text-[11.5px] font-semibold tracking-[0.15em] uppercase">
+                <textPath href="#circlePath" startOffset="0%">
+                  FIRM SINCE 1992 • FIRM SINCE 1992 • 
+                </textPath>
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Subtext and Button -->
+        <div class="w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-6 md:gap-8 px-2 md:px-8 mt-6 md:mt-0">
+          <p class="text-sm md:text-base text-white/95 max-w-xs md:max-w-sm text-center md:text-left leading-relaxed drop-shadow-md font-medium">
+            We specialize in transforming visions into reality. Explore our work of innovative architectural.
+          </p>
+          <a href="tel:07907553223" class="w-full md:w-auto bg-[#133c38]/90 backdrop-blur-sm text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-medium text-sm md:text-base hover:bg-[#0f2e2b] transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-xl shadow-black/30 shrink-0 border border-white/10">
+            Book an appointment
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- --- About / Intro Section --- -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-fade-up">
+          <h4 class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-2">About Us</h4>
+          <h2 class="text-4xl md:text-5xl font-serif text-gray-900 mb-6 leading-tight">
+            Architecture <br/> & Interior.
+          </h2>
+          <div class="w-16 h-1 bg-[#133c38] mb-8"></div>
+          <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+            CC Interior Solutions is a trusted Building Maintenance and Interior Designing company based in Palluruthy, Kochi. With years of experience, we deliver stylish, functional, and durable solutions for residential and commercial projects.
+          </p>
+          <p class="text-gray-600 text-lg leading-relaxed mb-8">
+            Our mission is to provide high-quality workmanship, modern designs, and reliable service at competitive prices. Customer satisfaction and timely delivery are our top priorities.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="text-[#133c38] w-5 h-5"></i>
+              <span class="font-medium">Modern Designs</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="text-[#133c38] w-5 h-5"></i>
+              <span class="font-medium">Premium Materials</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="text-[#133c38] w-5 h-5"></i>
+              <span class="font-medium">Timely Completion</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle" class="text-[#133c38] w-5 h-5"></i>
+              <span class="font-medium">Affordable Pricing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="grid grid-cols-2 gap-3 md:gap-4 animate-fade-up delay-200 mt-8 lg:mt-0">
+          <div class="space-y-3 md:space-y-4">
+            <div class="rounded-xl overflow-hidden h-40 md:h-64 shadow-md group">
+              <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Details" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            </div>
+            <div class="rounded-xl overflow-hidden h-32 md:h-48 shadow-md group">
+              <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kitchen Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            </div>
+          </div>
+          <div class="space-y-3 md:space-y-4 pt-6 md:pt-8">
+             <div class="rounded-xl overflow-hidden h-32 md:h-48 shadow-md group">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bedroom Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            </div>
+            <div class="rounded-xl overflow-hidden h-40 md:h-64 shadow-md group">
+              <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Living Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Services Section --- -->
+  <section id="services" class="py-20 bg-[#f9f9f9]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center mb-16 animate-fade-up">
+        <h2 class="text-4xl font-serif text-gray-900 mb-4">Our Expertise</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Complete interior and building maintenance services tailored for homes, apartments, offices, and commercial spaces across Ernakulam.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Service 1 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 0ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Interior Designing</h3>
+          <p class="text-gray-600">Turnkey interior projects for residential and commercial spaces.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 100ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Building Maintenance</h3>
+          <p class="text-gray-600">Complete property upkeep, repair, and regular maintenance.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 200ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Modular Kitchens & Wardrobes</h3>
+          <p class="text-gray-600">Custom, stylish, and highly functional storage solutions.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 300ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">False Ceiling & Wall Panels</h3>
+          <p class="text-gray-600">Modern aesthetic enhancements for any room.</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 400ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Painting & Flooring</h3>
+          <p class="text-gray-600">Premium finishes, texturing, and durable floor installations.</p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group animate-fade-up" style="animation-delay: 500ms">
+          <div class="w-12 h-12 bg-[#133c38]/10 text-[#133c38] rounded-lg flex items-center justify-center mb-6 group-hover:bg-[#133c38] group-hover:text-white transition-colors duration-300">
+             <i data-lucide="check-circle" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Electrical & Plumbing</h3>
+          <p class="text-gray-600">Safe, reliable, and professional utility works.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Stats Section --- -->
+  <section class="py-12 md:py-16 bg-white border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 md:gap-y-8 gap-x-4 md:gap-x-8 text-center divide-x-0 md:divide-x divide-gray-100">
+        <div class="px-2 md:px-4">
+          <div class="text-3xl md:text-5xl font-serif text-[#133c38] mb-2">500+</div>
+          <div class="text-xs md:text-sm font-medium text-gray-900 mb-1">Interior Projects</div>
+          <div class="text-[10px] md:text-xs text-gray-500">Completed successfully</div>
+        </div>
+        <div class="px-2 md:px-4 border-l border-gray-100 md:border-l-0">
+          <div class="text-3xl md:text-5xl font-serif text-[#133c38] mb-2">10+</div>
+          <div class="text-xs md:text-sm font-medium text-gray-900 mb-1">Years of Experience</div>
+          <div class="text-[10px] md:text-xs text-gray-500">Serving Kochi area</div>
+        </div>
+        <div class="px-2 md:px-4">
+          <div class="text-3xl md:text-5xl font-serif text-[#133c38] mb-2">100%</div>
+          <div class="text-xs md:text-sm font-medium text-gray-900 mb-1">Satisfied Clients</div>
+          <div class="text-[10px] md:text-xs text-gray-500">Our top priority</div>
+        </div>
+        <div class="px-2 md:px-4 border-l border-gray-100 md:border-l-0">
+          <div class="text-3xl md:text-5xl font-serif text-[#133c38] mb-2 flex justify-center items-center gap-1">5.0 <i data-lucide="star" class="fill-[#E8A317] text-[#E8A317] w-4 h-4 md:w-6 md:h-6"></i></div>
+          <div class="text-xs md:text-sm font-medium text-gray-900 mb-1">Google Rating</div>
+          <div class="text-[10px] md:text-xs text-gray-500">Based on client reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- Testimonials Section (Dark Theme like Image) --- -->
+  <section id="reviews" class="py-24 bg-[#133c38] text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-4 z-10">
+          <h4 class="text-xs font-bold tracking-widest text-[#a3c2c0] uppercase mb-2">Testimonials</h4>
+          <h2 class="text-4xl md:text-5xl font-serif mb-6">Client Stories</h2>
+          <p class="text-[#a3c2c0] text-lg leading-relaxed mb-8">
+            Don't just take our word for it. See what our clients have to say about our interior and maintenance services across Ernakulam.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 relative">
+          <!-- Carousel Track -->
+          <div class="overflow-hidden rounded-2xl shadow-xl shadow-black/10">
+            <div id="carouselTrack" class="flex transition-transform duration-500 ease-in-out items-stretch" style="transform: translateX(0%);">
+              
+              <!-- Slide 1 -->
+              <div class="w-full shrink-0">
+                <div class="bg-[#1a4a46] p-8 md:p-12 border border-white/10 flex flex-col justify-between h-full min-h-[300px]">
+                  <div>
+                    <div class="flex gap-1 mb-6">
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                    </div>
+                    <p class="text-white/90 text-lg md:text-xl mb-8 leading-relaxed italic">
+                      "I absolutely loved the work. I would definitely recommend CC Interior to anyone. They are very professional and made the entire experience amazing. The best part is that they clearly understood our requirements and budget..."
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-4 mt-auto">
+                    <div class="w-12 h-12 bg-[#0f2e2b] rounded-full flex items-center justify-center font-bold text-lg shrink-0">
+                      NP
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg">NIBIN PAUL</h4>
+                      <p class="text-sm text-white/60">Home Renovation</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2 -->
+              <div class="w-full shrink-0">
+                <div class="bg-[#1a4a46] p-8 md:p-12 border border-white/10 flex flex-col justify-between h-full min-h-[300px]">
+                  <div>
+                    <div class="flex gap-1 mb-6">
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                    </div>
+                    <p class="text-white/90 text-lg md:text-xl mb-8 leading-relaxed italic">
+                      "Good quality works and neat dealing... Best rate... Fine dealing staff... 🙏🙏👍👍👍"
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-4 mt-auto">
+                    <div class="w-12 h-12 bg-[#0f2e2b] rounded-full flex items-center justify-center font-bold text-lg shrink-0">
+                      AP
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg">Arun PV</h4>
+                      <p class="text-sm text-white/60">Local Guide</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div class="w-full shrink-0">
+                <div class="bg-[#1a4a46] p-8 md:p-12 border border-white/10 flex flex-col justify-between h-full min-h-[300px]">
+                  <div>
+                    <div class="flex gap-1 mb-6">
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                      <i data-lucide="star" class="w-5 h-5 fill-[#E8A317] text-[#E8A317]"></i>
+                    </div>
+                    <p class="text-white/90 text-lg md:text-xl mb-8 leading-relaxed italic">
+                      "Very nice interior works. Completed the job as per the target date. And very easy approachable staff."
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-4 mt-auto">
+                    <div class="w-12 h-12 bg-[#0f2e2b] rounded-full flex items-center justify-center font-bold text-lg shrink-0">
+                      DB
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg">Dinesh Babu</h4>
+                      <p class="text-sm text-white/60">Interior Client</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="flex items-center justify-between mt-8 px-2">
+            <!-- Pagination Dots -->
+            <div class="flex gap-3">
+              <button data-index="0" class="carousel-dot h-2.5 rounded-full transition-all duration-300 w-10 bg-white" aria-label="Go to slide 1"></button>
+              <button data-index="1" class="carousel-dot h-2.5 rounded-full transition-all duration-300 w-2.5 bg-white/30 hover:bg-white/60" aria-label="Go to slide 2"></button>
+              <button data-index="2" class="carousel-dot h-2.5 rounded-full transition-all duration-300 w-2.5 bg-white/30 hover:bg-white/60" aria-label="Go to slide 3"></button>
+            </div>
+
+            <!-- Arrow Buttons -->
+            <div class="flex gap-3">
+              <button id="prevBtn" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 hover:scale-105 transition-all backdrop-blur-sm border border-white/10" aria-label="Previous testimonial">
+                <i data-lucide="chevron-left" class="w-6 h-6 stroke-[2.5px]"></i>
+              </button>
+              <button id="nextBtn" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 hover:scale-105 transition-all backdrop-blur-sm border border-white/10" aria-label="Next testimonial">
+                <i data-lucide="chevron-right" class="w-6 h-6 stroke-[2.5px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- CTA / Banner --- -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-up">
+      <h2 class="text-3xl md:text-5xl font-serif text-gray-900 mb-6">Get your dream home <br/> with expert help.</h2>
+      <p class="text-lg text-gray-600 mb-10">Contact us today for a free consultation and quote.</p>
+      <a href="tel:07907553223" class="inline-flex bg-[#133c38] text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-[#0f2e2b] transition-all transform hover:scale-105 items-center justify-center gap-2 shadow-xl shadow-[#133c38]/20">
+         Get in touch <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- --- Footer --- -->
+  <footer class="bg-gray-50 pt-16 pb-8 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-2 mb-6">
+             <div class="w-8 h-8 rounded-full bg-[#133c38] flex items-center justify-center text-white font-bold text-xl">
+              C
+            </div>
+            <span class="font-semibold text-xl tracking-tight text-gray-900">
+              CC Interior
+            </span>
+          </div>
+          <p class="text-gray-500 mb-6 text-sm leading-relaxed">
+            Professional interior design and building maintenance company delivering stylish, functional solutions for residential and commercial projects.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-400 hover:text-[#133c38] hover:shadow-md transition-all border border-gray-100"><i data-lucide="facebook" class="w-[18px] h-[18px]"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-400 hover:text-[#133c38] hover:shadow-md transition-all border border-gray-100"><i data-lucide="instagram" class="w-[18px] h-[18px]"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-400 hover:text-[#133c38] hover:shadow-md transition-all border border-gray-100"><i data-lucide="youtube" class="w-[18px] h-[18px]"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-bold text-gray-900 mb-6 uppercase text-sm tracking-wider">Contact Us</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-gray-600">
+              <i data-lucide="map-pin" class="text-[#133c38] shrink-0 mt-1 w-[18px] h-[18px]"></i>
+              <span class="text-sm leading-relaxed">Kochery House, 20/1356-A, Nambiapuram Rd, Palluruthy, Kochi, Kerala 682006</span>
+            </li>
+            <li class="flex items-center gap-3 text-gray-600">
+              <i data-lucide="phone" class="text-[#133c38] shrink-0 w-[18px] h-[18px]"></i>
+              <a href="tel:07907553223" class="text-sm font-medium hover:text-[#133c38]">079075 53223</a>
+            </li>
+            <li class="flex items-center gap-3 text-gray-600">
+              <i data-lucide="clock" class="text-[#133c38] shrink-0 w-[18px] h-[18px]"></i>
+              <span class="text-sm">Opens 9:30 am</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-gray-900 mb-6 uppercase text-sm tracking-wider">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-500 hover:text-[#133c38] text-sm transition-colors">Home</a></li>
+            <li><a href="#about" class="text-gray-500 hover:text-[#133c38] text-sm transition-colors">About Us</a></li>
+            <li><a href="#services" class="text-gray-500 hover:text-[#133c38] text-sm transition-colors">Our Services</a></li>
+            <li><a href="#reviews" class="text-gray-500 hover:text-[#133c38] text-sm transition-colors">Client Reviews</a></li>
+          </ul>
+        </div>
+
+         <!-- Service Areas -->
+         <div>
+          <h4 class="font-bold text-gray-900 mb-6 uppercase text-sm tracking-wider">Service Areas</h4>
+          <ul class="space-y-2">
+            <li class="text-gray-500 text-sm">Palluruthy</li>
+            <li class="text-gray-500 text-sm">Kochi City</li>
+            <li class="text-gray-500 text-sm">Ernakulam District</li>
+            <li class="text-gray-500 text-sm">All Kerala (Turnkey Projects)</li>
+          </ul>
+          
+          <div class="mt-6">
+            <p class="text-xs font-semibold text-gray-400 mb-2 uppercase">Payment Accepted</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-white border border-gray-200 px-2 py-1 rounded text-gray-500">GPay</span>
+              <span class="text-xs bg-white border border-gray-200 px-2 py-1 rounded text-gray-500">Cash</span>
+              <span class="text-xs bg-white border border-gray-200 px-2 py-1 rounded text-gray-500">Bank Transfer</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-gray-400 text-sm">
+          &copy; <span id="currentYear"></span> CC Interior Solutions. All rights reserved.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-400 justify-center">
+           <span>Interior Designers Kochi</span> • 
+           <span>Building Maintenance Ernakulam</span> •
+           <span>Modular Kitchen Kochi</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // --- Mobile Menu Logic ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
+
+    function toggleMenu() {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+      }
+      lucide.createIcons(); // Re-render icon
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    
+    // Close menu when clicking a link
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (isMenuOpen) toggleMenu();
+      });
+    });
+
+    // --- Testimonial Carousel Logic ---
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+    const totalSlides = 3;
+    let slideInterval;
+
+    function updateCarousel() {
+      // Move track
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      // Update dots
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'carousel-dot h-2.5 rounded-full transition-all duration-300 w-10 bg-white';
+        } else {
+          dot.className = 'carousel-dot h-2.5 rounded-full transition-all duration-300 w-2.5 bg-white/30 hover:bg-white/60';
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+      resetInterval();
+    }
+
+    function prevSlide() {
+      currentSlide = currentSlide === 0 ? totalSlides - 1 : currentSlide - 1;
+      updateCarousel();
+      resetInterval();
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateCarousel();
+      resetInterval();
+    }
+
+    function startInterval() {
+      slideInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+      }, 5000);
+    }
+
+    function resetInterval() {
+      clearInterval(slideInterval);
+      startInterval();
+    }
+
+    // Event Listeners for Carousel
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    dots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        const index = parseInt(e.target.getAttribute('data-index'));
+        goToSlide(index);
+      });
+    });
+
+    // Start auto-scroll
+    startInterval();
+
+  </script>
+</body>
+</html>
